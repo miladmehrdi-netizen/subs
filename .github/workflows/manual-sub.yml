@@ -5,18 +5,27 @@ on:
     paths:
       - "manual/raw.txt"
   schedule:
-    - cron: "31 */2 * * *"   # هر ۶ ساعت، حتی اگه raw.txt عوض نشده باشه
+    - cron: "31 0,12 * * *"   # هر ۱۲ ساعت (00:31 و 12:31 UTC)
   workflow_dispatch: {}
 
 permissions:
-  contents: write   # لازم برای commit مستقیم به همین ریپوی عمومی
+  contents: write
+
+# جلوگیری از اجرای همزمان چند نسخه از همین Workflow و برخورد در git push
+concurrency:
+  group: manual-sub-rename
+  cancel-in-progress: false
 
 jobs:
   rename:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -24,28 +33,126 @@ jobs:
           python-version: "3.12"
 
       - name: Install Python deps
-        run: pip install requests
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install requests
 
       - name: Download sing-box
+        shell: bash
         run: |
-          set -e
-          URL=$(curl -s https://api.github.com/repos/SagerNet/sing-box/releases/latest \
-            | grep "browser_download_url.*linux-amd64.tar.gz" \
-            | cut -d '"' -f 4)
-          curl -L -o singbox.tar.gz "$URL"
-          tar xzf singbox.tar.gz
-          BIN=$(find . -maxdepth 2 -type f -name "sing-box" | head -n1)
-          mv "$BIN" ./sing-box
+          set -Eeuo pipefail
+
+          API_URL="https://api.github.com/repos/SagerNet/sing-box/releases/latest"
+          URL="$(
+            curl --fail --silent --show-error --location \
+              --retry 5 --retry-delay 2 \
+              -H "Accept: application/vnd.github+json" \
+              "$API_URL" |
+            jq -r '.assets[] | select(.name | endswith("linux-amd64.tar.gz")) | .browser_download_url' |
+            head -n 1
+          )"
+
+          if [[ -z "$URL" || "$URL" == "null" ]]; then
+            echo "::error::Could not find a linux-amd64.tar.gz asset in the latest sing-box release."
+            exit 1
+          fi
+
+          echo "Downloading sing-box from: $URL"
+
+          rm -rf singbox-extract singbox.tar.gz sing-box
+          mkdir -p singbox-extract
+
+          curl --fail --silent --show-error --location \
+            --retry 5 --retry-delay 2 \
+            -o singbox.tar.gz "$URL"
+
+          test -s singbox.tar.gz
+          gzip -t singbox.tar.gz
+          tar -tzf singbox.tar.gz >/dev/null
+
+          tar -xzf singbox.tar.gz -C singbox-extract
+
+          BIN="$(find singbox-extract -type f -name 'sing-box' | head -n 1)"
+          if [[ -z "$BIN" ]]; then
+            echo "::error::sing-box binary was not found after extraction."
+            exit 1
+          fi
+
+          cp "$BIN" ./sing-box
           chmod +x ./sing-box
 
+          ./sing-box version
+
       - name: Run rename script
-        run: python manual/rename.py --sing-box ./sing-box
+        run: |
+          set -Eeuo pipefail
+          python manual/rename.py --sing-box ./sing-box
+
+      - name: Validate generated subscription
+        run: |
+          set -Eeuo pipefail
+
+          test -s manual/sub.txt
+
+          python - <<'PY'
+          import base64
+          from pathlib import Path
+
+          path = Path("manual/sub.txt")
+          encoded = path.read_bytes().strip()
+
+          try:
+              decoded = base64.b64decode(encoded, validate=True).decode("utf-8")
+          except Exception as exc:
+              raise SystemExit(f"manual/sub.txt is not valid base64: {exc}")
+
+          lines = [line.strip() for line in decoded.splitlines() if line.strip()]
+          prefixes = ("vmess://", "vless://", "trojan://", "ss://", "hysteria2://", "hy2://", "tuic://")
+
+          if not lines:
+              raise SystemExit("manual/sub.txt decoded successfully but contains no nodes.")
+
+          valid = sum(line.startswith(prefixes) for line in lines)
+          if valid == 0:
+              raise SystemExit("manual/sub.txt contains no recognized subscription links.")
+
+          print(f"Validated manual/sub.txt: {len(lines)} lines, {valid} recognized nodes.")
+          PY
 
       - name: Commit updated manual/sub.txt
+        shell: bash
         run: |
+          set -Eeuo pipefail
+
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+
           git add manual/sub.txt
-          git diff --cached --quiet && echo "No changes" && exit 0
+
+          if git diff --cached --quiet; then
+            echo "No changes in manual/sub.txt"
+            exit 0
+          fi
+
           git commit -m "manual sub: rename update $(date -u +'%Y-%m-%d %H:%M:%S UTC')"
-          git push origin main
+
+          # اگر در فاصله اجرای Workflow، main تغییر کرده باشد، ابتدا آن را rebase می‌کنیم.
+          # Force push عمداً استفاده نمی‌شود.
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main || {
+              echo "::error::Rebase failed. Manual conflict resolution is required."
+              exit 1
+            }
+
+            if git push origin HEAD:main; then
+              echo "Push succeeded on attempt $attempt."
+              exit 0
+            fi
+
+            echo "Push failed on attempt $attempt; retrying..."
+            sleep 3
+          done
+
+          echo "::error::Could not push updated manual/sub.txt after 3 attempts."
+          exit 1
