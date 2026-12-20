@@ -10,20 +10,6 @@ dns:
   - https://1.1.1.1/dns-query
   - https://8.8.8.8/dns-query
 proxies:
-- name: 🇺🇸 SS-01
-  server: 45.86.51.18
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 SS-02
-  server: 185.230.230.18
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 - name: 🇺🇸 VLESS-01
   server: 5.161.16.83
   port: 443
@@ -31,41 +17,13 @@ proxies:
   uuid: d2147855-9cea-445e-9e04-16e29f5cdbdb
   udp: true
   tls: true
-  network: tcp
+  network: raw
   servername: www.oracle.com
   reality-opts:
     public-key: LnZaCOjY8aYSxSHKUiXzZ7gOZPbl4QqDFsJ9KELcQC4
     short-id: bec997b2f7
   client-fingerprint: chrome
-- name: 🇺🇸 SS-03
-  server: 23.154.136.130
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 - name: 🇺🇸 VLESS-02
-  server: 5.161.29.23
-  port: 443
-  type: vless
-  uuid: cdb5ab76-8610-45d9-b22d-dbb351e2b135
-  udp: true
-  tls: true
-  network: tcp
-  flow: xtls-rprx-vision
-  servername: www.python.org
-  reality-opts:
-    public-key: IYPQm99cxRVVB_mrSBDHwfcuuCLBN0VtBmVf7Ad8Gjk
-    short-id: f79125b987dc2e81
-  client-fingerprint: firefox
-- name: 🇺🇸 SS-04
-  server: 216.106.176.197
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 VLESS-03
   server: 5.161.18.186
   port: 443
   type: vless
@@ -79,134 +37,297 @@ proxies:
     public-key: TIsfOQUxVJdRqqUCH9v_8G2lVHH59z99BjMrjgfFj1M
     short-id: 82ac653a007b1ae8
   client-fingerprint: firefox
-- name: 🇺🇸 SS-05
-  server: 172.111.38.161
+- name: 🇺🇸 SS-01
+  server: 185.230.230.18
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 VLESS-04
-  server: 47.253.226.114
-  port: 443
-  type: vless
-  uuid: 055a1ce8-2a16-4a0d-a2c2-22826c9b2413
-  udp: true
-  tls: true
-  network: tcp
-  flow: xtls-rprx-vision
-  servername: www.cloudflare.com
-  reality-opts:
-    public-key: Svl81isn16RPAFnjtmYw7A6TPnsEPLHuYYaJht65Rzc
-    short-id: ''
-  client-fingerprint: chrome
-- name: 🇺🇸 SS-06
-  server: 135.148.42.13
-  port: 8388
-  type: ss
-  cipher: aes-256-gcm
-  password: itzvpn@321
-  udp: true
-- name: 🇺🇸 VLESS-05
-  server: 104.26.0.1
-  port: 443
-  type: vless
-  uuid: e56059f1-5a1a-4d0a-a2d0-58ecb4eb2f3f
-  udp: true
-  tls: true
-  network: ws
-  servername: ezaccess-project-f62c30.pages.dev
-  ws-opts:
-    path: /eyJqdW5rIjoiZWlPODVjTnhnaSIsInByb3RvY29sIjoidmwiLCJtb2RlIjoicHJveHlpcCIsInBhbmVsSVBzIjpbXX0=
-    headers:
-      Host: ezaccess-project-f62c30.pages.dev
-- name: 🇺🇸 SS-07
+- name: 🇺🇸 SS-02
   server: 66.163.122.95
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇨🇦 VLESS-06
-  server: tether.dev
-  port: 443
-  type: vless
-  uuid: dd2525ab-e5b7-58c4-a9b4-511100000000
-  udp: true
-  tls: true
-  network: ws
-  servername: xtdp.akaram-5624-cba.workers.dev
-  ws-opts:
-    path: /sync
-    headers:
-      Host: xtdp.akaram-5624-cba.workers.dev
-- name: 🇺🇸 VLESS-07
-  server: 172.67.221.237
-  port: 443
-  type: vless
-  uuid: dd2525ab-e5b7-58c4-a9b4-511100000001
-  udp: true
-  tls: true
-  network: ws
-  servername: xtdp.akaram-5624-cba.workers.dev
-  ws-opts:
-    path: /
-    headers:
-      Host: xtdp.akaram-5624-cba.workers.dev
-- name: 🇨🇦 VLESS-08
-  server: 188.114.98.0
-  port: 443
-  type: vless
-  uuid: bc591bd5-3fc9-9f3e-b194-939100000004
-  udp: true
-  tls: true
-  network: ws
-  servername: flow-turbo-727.deloy10120.workers.dev
-  ws-opts:
-    path: /
-    headers:
-      Host: flow-turbo-727.deloy10120.workers.dev
-- name: 🇺🇸 VLESS-09
-  server: 172.67.144.53
-  port: 443
-  type: vless
-  uuid: bc591bd5-3fc9-9f3e-b194-939100000004
-  udp: true
-  tls: true
-  network: ws
-  servername: flow-turbo-727.deloy10120.workers.dev
-  ws-opts:
-    path: /sync
-    headers:
-      Host: flow-turbo-727.deloy10120.workers.dev
-- name: 🇺🇸 VLESS-10
-  server: 104.25.99.169
-  port: 8443
-  type: vless
-  uuid: 3bbc98cb-46b1-4441-9d55-02a100000020
-  udp: true
-  tls: true
-  network: ws
-  servername: cf-smart-354.pnihastam7021.workers.dev
-  ws-opts:
-    path: /sync
-    headers:
-      Host: cf-smart-354.pnihastam7021.workers.dev
-- name: 🇺🇸 SS-08
-  server: 193.151.163.9
+- name: 🇺🇸 SS-03
+  server: 23.154.136.86
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 SS-09
-  server: 173.232.186.36
+- name: 🇺🇸 SS-04
+  server: 38.107.226.111
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 VLESS-03
+  server: 5.161.29.23
+  port: 443
+  type: vless
+  uuid: cdb5ab76-8610-45d9-b22d-dbb351e2b135
+  udp: true
+  tls: true
+  network: tcp
+  flow: xtls-rprx-vision
+  servername: www.python.org
+  reality-opts:
+    public-key: IYPQm99cxRVVB_mrSBDHwfcuuCLBN0VtBmVf7Ad8Gjk
+    short-id: f79125b987dc2e81
+  client-fingerprint: chrome
+- name: 🇺🇸 SS-05
+  server: 45.86.51.18
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - name: 🇺🇸 VMESS-01
+  server: 38.107.226.5
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  network: tcp
+  servername: xmfhlpy.com
+- name: 🇺🇸 SS-06
+  server: 40.160.86.43
+  port: 8388
+  type: ss
+  cipher: aes-256-gcm
+  password: itzvpn@321
+  udp: true
+- name: 🇺🇸 SS-07
+  server: 193.151.163.18
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS-08
+  server: 135.148.42.13
+  port: 8388
+  type: ss
+  cipher: aes-256-gcm
+  password: itzvpn@321
+  udp: true
+- name: 🇺🇸 SS-09
+  server: 173.232.186.18
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS-10
+  server: 176.116.33.9
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS-11
+  server: 173.232.186.9
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS-12
+  server: 38.91.100.39
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS-13
+  server: 193.151.163.9
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS-14
+  server: 169.197.141.62
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS-15
+  server: 23.154.136.233
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS-16
+  server: 176.116.33.18
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS-17
+  server: 173.232.186.27
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS-18
+  server: 173.232.186.36
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS-19
+  server: 15.204.247.244
+  port: 4444
+  type: ss
+  cipher: aes-256-gcm
+  password: pKEW8JPByTVTLtM
+  udp: true
+- name: 🇺🇸 VLESS-04
+  server: 45.144.112.55
+  port: 443
+  type: vless
+  uuid: d65cc14c-f53f-4fe2-b262-97856601319c
+  udp: true
+  tls: true
+  network: tcp
+  flow: xtls-rprx-vision
+  servername: yahoo.com
+  reality-opts:
+    public-key: e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg
+    short-id: c39cc7310a
+  client-fingerprint: chrome
+- name: 🇺🇸 VLESS-05
+  server: 199.195.254.136
+  port: 27393
+  type: vless
+  uuid: a3d18bab-1760-4002-8d81-41cb3b9fa77a
+  udp: true
+  tls: true
+  network: raw
+  servername: www.apple.com
+  reality-opts:
+    public-key: QNCSQOamj8nmYHLUNfsQ9ZhwexU5eGUW3TiNGzCxl3w
+    short-id: a827c5c49e9bcf48
+  client-fingerprint: chrome
+- name: 🇺🇸 SS-20
+  server: 167.17.69.247
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS-21
+  server: 193.151.161.18
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 VLESS-06
+  server: 45.76.249.222
+  port: 2053
+  type: vless
+  uuid: 74694b5a-9e5c-4ea9-9310-846f63930ed8
+  udp: true
+  tls: true
+  network: tcp
+  flow: xtls-rprx-vision
+  servername: www.apple.com
+  reality-opts:
+    public-key: pV-waklfTWXh7xkmUdtP03FN7kvACrd6vYmshK2NAlg
+    short-id: 3421ace2
+  client-fingerprint: chrome
+- name: 🇺🇸 SS-22
+  server: 193.151.161.9
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS-23
+  server: 66.163.123.39
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS-24
+  server: 216.152.149.173
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS-25
+  server: 149.40.57.134
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS-26
+  server: 216.106.178.235
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 VLESS-07
+  server: 67.220.73.204
+  port: 16016
+  type: vless
+  uuid: 814bd064-544d-4255-a070-5705c03f6da9
+  udp: true
+  tls: true
+  network: tcp
+  flow: xtls-rprx-vision
+  servername: www.apple.com
+  reality-opts:
+    public-key: k2hPp0tTW0Da-HK94wYpSCLbuK44LfGqC2MSJIM1Ti0
+    short-id: 48050fab
+  client-fingerprint: chrome
+- name: 🇺🇸 SS-27
+  server: 38.128.66.190
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS-28
+  server: 38.64.138.67
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS-29
+  server: 162.251.60.117
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS-30
+  server: 216.152.155.208
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 VMESS-02
   server: 38.91.100.98
   port: 1270
   type: vmess
@@ -217,196 +338,123 @@ proxies:
   tls: true
   network: tcp
   servername: 38.91.100.98
-- name: 🇺🇸 VLESS-11
-  server: cloudflare.dev
-  port: 443
-  type: vless
-  uuid: dd2525ab-e5b7-58c4-a9b4-511100000001
-  udp: true
-  tls: true
-  network: ws
-  servername: xtdp.akaram-5624-cba.workers.dev
-  ws-opts:
-    path: /sync
-    headers:
-      Host: xtdp.akaram-5624-cba.workers.dev
-- name: 🇺🇸 VLESS-12
-  server: 104.24.154.5
-  port: 8443
-  type: vless
-  uuid: bc591bd5-3fc9-9f3e-b194-939100000004
-  udp: true
-  tls: true
-  network: ws
-  servername: flow-turbo-727.deloy10120.workers.dev
-  ws-opts:
-    path: /
-    headers:
-      Host: flow-turbo-727.deloy10120.workers.dev
-- name: 🇺🇸 VLESS-13
-  server: 38.125.120.177
-  port: 443
-  type: vless
-  uuid: 58c71bfc-ec29-4b4a-b255-b32d9bc4b125
-  udp: true
-  tls: true
-  network: tcp
-  flow: xtls-rprx-vision
-  servername: www.apple.com
-  reality-opts:
-    public-key: LgR1YOZUolFwgJp_c3lUldgcriz9W0-7bwiC0o_owl8
-    short-id: 472c65f5eb2cec18
-  client-fingerprint: firefox
-- name: 🇺🇸 VLESS-14
-  server: 104.16.250.250
-  port: 8443
-  type: vless
-  uuid: 531f2275-df96-46a1-be70-e654f0ed402f
-  udp: true
-  tls: true
-  network: ws
-  servername: worker3.hemip3575.workers.dev
-  ws-opts:
-    path: /
-    headers:
-      Host: worker3.hemip3575.workers.dev
-- name: 🇺🇸 SS-10
-  server: 193.151.161.18
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 VMESS-02
-  server: 67.220.85.46
-  port: 18000
+- name: 🇺🇸 VMESS-03
+  server: 40.27.216.78
+  port: 11371
   type: vmess
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
   udp: true
-  tls: false
+  tls: true
   network: tcp
-  servername: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
-- name: 🇺🇸 VLESS-15
-  server: 104.25.0.1
-  port: 2096
-  type: vless
-  uuid: 341832cc-ba98-425b-8225-b3db621a0da3
-  udp: true
-  tls: true
-  network: ws
-  servername: rainfall0705.cc.cd
-  ws-opts:
-    path: /fp=chromesecurity=tls
-    headers:
-      Host: rainfall0705.cc.cd
-- name: 🇨🇦 VLESS-16
-  server: 188.114.98.0
-  port: 443
-  type: vless
-  uuid: 3bbc98cb-46b1-4441-9d55-02a100000020
-  udp: true
-  tls: true
-  network: ws
-  servername: cf-smart-354.pnihastam7021.workers.dev
-  ws-opts:
-    path: /sync
-    headers:
-      Host: cf-smart-354.pnihastam7021.workers.dev
-- name: 🇺🇸 SS-11
-  server: 167.17.69.247
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 SS-12
-  server: 216.152.149.173
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 SS-13
-  server: 23.154.136.233
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 SS-14
-  server: 138.197.89.234
-  port: 28960
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: DZRy4Q3QH0jUGfKFl2jDCZ
-  udp: true
-- name: 🇺🇸 SS-15
-  server: 66.163.123.39
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 SS-16
+  servername: 40.27.216.78
+- name: 🇺🇸 SS-31
   server: 149.40.57.138
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 SS-17
-  server: 149.40.57.134
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 SS-18
-  server: 38.128.66.190
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 SS-19
-  server: 40.27.216.63
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 SS-20
-  server: 216.106.178.224
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 SS-21
-  server: 216.152.155.208
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 SS-22
+- name: 🇺🇸 SS-32
   server: 40.27.216.27
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 SS-23
+- name: 🇺🇸 SS-33
+  server: 40.27.216.63
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS-34
+  server: 31.56.102.27
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS-35
+  server: 45.129.133.9
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS-36
   server: 40.27.216.9
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 VLESS-17
-  server: 162.251.60.16
+- name: 🇺🇸 SS-37
+  server: 64.50.179.18
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS-38
+  server: 31.56.102.9
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS-39
+  server: 31.56.102.36
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS-40
+  server: 138.197.89.234
+  port: 28960
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: DZRy4Q3QH0jUGfKFl2jDCZ
+  udp: true
+- name: 🇺🇸 SS-41
+  server: 67.220.73.27
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS-42
+  server: 38.114.121.2
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇨🇦 SS-43
+  server: 192.99.151.230
+  port: 8388
+  type: ss
+  cipher: aes-256-gcm
+  password: itzvpn@321
+  udp: true
+- name: 🇨🇦 VLESS-08
+  server: lfk45ky1.zibayeman.com
+  port: 8443
+  type: vless
+  uuid: 75689fde-9424-4005-aece-5718bb202b8a
+  udp: true
+  tls: true
+  network: ws
+  servername: lfk45ky1.zibayeman.com
+  ws-opts:
+    path: /
+    headers:
+      Host: lfk45ky1.zibayeman.com
+- name: 🇺🇸 VLESS-09
+  server: 173.232.182.160
   port: 52014
   type: vless
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
@@ -419,141 +467,16 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: chrome
-- name: 🇺🇸 SS-24
-  server: 40.27.216.54
+- name: 🇨🇦 SS-44
+  server: 178.93.212.99
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 SS-25
-  server: 45.129.133.9
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 SS-26
-  server: 176.116.35.9
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇨🇦 SS-27
-  server: 178.93.212.18
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 SS-28
-  server: 185.215.132.18
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 SS-29
-  server: 68.67.199.36
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 SS-30
-  server: 68.67.199.216
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 SS-31
-  server: 185.215.132.9
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 SS-32
-  server: 68.67.199.81
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 SS-33
-  server: 67.220.74.86
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 SS-34
-  server: 162.251.62.31
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 SS-35
-  server: 193.151.160.9
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 SS-36
-  server: 216.106.182.134
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 SS-37
-  server: 172.111.36.222
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 SS-38
-  server: 38.83.114.39
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 SS-39
-  server: 207.210.125.9
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇨🇦 SS-40
-  server: 178.93.212.207
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 VLESS-18
-  server: 38.107.232.36
-  port: 80
-  type: vless
-  uuid: 18cf8db1-9f86-43f7-baa0-382efb7f2dfa
-  udp: true
-  tls: false
-  network: ws
-  servername: 38.107.232.36
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: 38.107.232.36
-- name: 🇺🇸 VMESS-03
-  server: 157.254.251.17
-  port: 1270
+- name: 🇺🇸 VMESS-04
+  server: 216.122.186.42
+  port: 11371
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -562,64 +485,92 @@ proxies:
   tls: true
   network: tcp
   servername: xmfhlpy.com
-- name: 🇨🇦 SS-41
-  server: 178.93.212.27
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇨🇦 SS-42
-  server: 192.99.151.230
-  port: 8388
-  type: ss
-  cipher: aes-256-gcm
-  password: itzvpn@321
-  udp: true
-- name: 🇺🇸 SS-43
-  server: 173.232.182.81
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 SS-44
-  server: 67.220.73.247
-  port: 443
-  type: ss
-  cipher: chacha20-ietf-poly1305
-  password: DGjtV63aPW3E
-  udp: true
-- name: 🇺🇸 SS-45
-  server: 69.33.238.9
+- name: 🇨🇦 SS-45
+  server: 178.93.212.18
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - name: 🇺🇸 SS-46
-  server: 216.122.186.18
+  server: 68.67.199.144
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇨🇦 SS-47
-  server: 178.93.212.216
+- name: 🇺🇸 SS-47
+  server: 68.67.199.54
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - name: 🇺🇸 SS-48
-  server: 23.82.138.28
+  server: 68.67.199.45
   port: 19999
   type: ss
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - name: 🇺🇸 SS-49
-  server: 67.220.67.58
+  server: 185.215.132.9
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS-50
+  server: 38.128.66.98
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS-51
+  server: 68.67.199.81
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS-52
+  server: 193.151.160.9
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS-53
+  server: 216.122.186.18
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS-54
+  server: 40.27.216.54
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS-55
+  server: 69.33.238.18
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS-56
+  server: 68.67.199.171
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇨🇦 SS-57
+  server: 178.93.212.207
   port: 19999
   type: ss
   cipher: aes-256-gcm
@@ -637,31 +588,20 @@ proxy-groups:
   interval: 300
   tolerance: 50
   proxies:
+  - 🇺🇸 VLESS-01
+  - 🇺🇸 VLESS-02
   - 🇺🇸 SS-01
   - 🇺🇸 SS-02
-  - 🇺🇸 VLESS-01
   - 🇺🇸 SS-03
-  - 🇺🇸 VLESS-02
   - 🇺🇸 SS-04
   - 🇺🇸 VLESS-03
   - 🇺🇸 SS-05
-  - 🇺🇸 VLESS-04
+  - 🇺🇸 VMESS-01
   - 🇺🇸 SS-06
-  - 🇺🇸 VLESS-05
   - 🇺🇸 SS-07
-  - 🇺🇸 VLESS-07
-  - 🇺🇸 VLESS-09
-  - 🇺🇸 VLESS-10
   - 🇺🇸 SS-08
   - 🇺🇸 SS-09
-  - 🇺🇸 VMESS-01
-  - 🇺🇸 VLESS-11
-  - 🇺🇸 VLESS-12
-  - 🇺🇸 VLESS-13
-  - 🇺🇸 VLESS-14
   - 🇺🇸 SS-10
-  - 🇺🇸 VMESS-02
-  - 🇺🇸 VLESS-15
   - 🇺🇸 SS-11
   - 🇺🇸 SS-12
   - 🇺🇸 SS-13
@@ -671,17 +611,23 @@ proxy-groups:
   - 🇺🇸 SS-17
   - 🇺🇸 SS-18
   - 🇺🇸 SS-19
+  - 🇺🇸 VLESS-04
+  - 🇺🇸 VLESS-05
   - 🇺🇸 SS-20
   - 🇺🇸 SS-21
+  - 🇺🇸 VLESS-06
   - 🇺🇸 SS-22
   - 🇺🇸 SS-23
-  - 🇺🇸 VLESS-17
   - 🇺🇸 SS-24
   - 🇺🇸 SS-25
   - 🇺🇸 SS-26
+  - 🇺🇸 VLESS-07
+  - 🇺🇸 SS-27
   - 🇺🇸 SS-28
   - 🇺🇸 SS-29
   - 🇺🇸 SS-30
+  - 🇺🇸 VMESS-02
+  - 🇺🇸 VMESS-03
   - 🇺🇸 SS-31
   - 🇺🇸 SS-32
   - 🇺🇸 SS-33
@@ -691,28 +637,33 @@ proxy-groups:
   - 🇺🇸 SS-37
   - 🇺🇸 SS-38
   - 🇺🇸 SS-39
-  - 🇺🇸 VLESS-18
-  - 🇺🇸 VMESS-03
-  - 🇺🇸 SS-43
-  - 🇺🇸 SS-44
-  - 🇺🇸 SS-45
+  - 🇺🇸 SS-40
+  - 🇺🇸 SS-41
+  - 🇺🇸 SS-42
+  - 🇺🇸 VLESS-09
+  - 🇺🇸 VMESS-04
   - 🇺🇸 SS-46
+  - 🇺🇸 SS-47
   - 🇺🇸 SS-48
   - 🇺🇸 SS-49
+  - 🇺🇸 SS-50
+  - 🇺🇸 SS-51
+  - 🇺🇸 SS-52
+  - 🇺🇸 SS-53
+  - 🇺🇸 SS-54
+  - 🇺🇸 SS-55
+  - 🇺🇸 SS-56
 - name: 🌍 Others
   type: url-test
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - 🇨🇦 VLESS-06
+  - 🇨🇦 SS-43
   - 🇨🇦 VLESS-08
-  - 🇨🇦 VLESS-16
-  - 🇨🇦 SS-27
-  - 🇨🇦 SS-40
-  - 🇨🇦 SS-41
-  - 🇨🇦 SS-42
-  - 🇨🇦 SS-47
+  - 🇨🇦 SS-44
+  - 🇨🇦 SS-45
+  - 🇨🇦 SS-57
 rules:
 - GEOSITE,category-ir,DIRECT
 - GEOIP,IR,DIRECT
