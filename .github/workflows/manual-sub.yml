@@ -5,13 +5,12 @@ on:
     paths:
       - "manual/raw.txt"
   schedule:
-    - cron: "31 0,12 * * *"   # هر ۱۲ ساعت (00:31 و 12:31 UTC)
+    - cron: "31 0,12 * * *"
   workflow_dispatch: {}
 
 permissions:
   contents: write
 
-# جلوگیری از اجرای همزمان چند نسخه از همین Workflow و برخورد در git push
 concurrency:
   group: manual-sub-rename
   cancel-in-progress: false
@@ -19,140 +18,149 @@ concurrency:
 jobs:
   rename:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-
+    timeout-minutes: 30
     steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.12"
 
-      - name: Install Python deps
+      - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           python -m pip install requests
 
-      - name: Download sing-box
+      - name: Resolve latest sing-box release
+        id: singbox
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -Eeuo pipefail
+          RELEASE="$(gh api repos/SagerNet/sing-box/releases/latest)"
+          TAG="$(jq -r '.tag_name' <<< "$RELEASE")"
+          ASSET_ID="$(jq -r '.assets[] | select(.name | endswith("-linux-amd64.tar.gz")) | .id' <<< "$RELEASE" | head -n 1)"
+          ASSET_NAME="$(jq -r '.assets[] | select(.name | endswith("-linux-amd64.tar.gz")) | .name' <<< "$RELEASE" | head -n 1)"
+          ASSET_DIGEST="$(jq -r '.assets[] | select(.name | endswith("-linux-amd64.tar.gz")) | .digest // empty' <<< "$RELEASE" | head -n 1)"
 
-          API_URL="https://api.github.com/repos/SagerNet/sing-box/releases/latest"
-          URL="$(
-            curl --fail --silent --show-error --location \
-              --retry 5 --retry-delay 2 \
-              -H "Accept: application/vnd.github+json" \
-              "$API_URL" |
-            jq -r '.assets[] | select(.name | endswith("linux-amd64.tar.gz")) | .browser_download_url' |
-            head -n 1
-          )"
-
-          if [[ -z "$URL" || "$URL" == "null" ]]; then
-            echo "::error::Could not find a linux-amd64.tar.gz asset in the latest sing-box release."
+          if [[ -z "$TAG" || -z "$ASSET_ID" || -z "$ASSET_NAME" ]]; then
+            echo "::error::Latest sing-box release has no generic linux-amd64 tar.gz asset."
             exit 1
           fi
 
-          echo "Downloading sing-box from: $URL"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "asset_id=$ASSET_ID" >> "$GITHUB_OUTPUT"
+          echo "asset_name=$ASSET_NAME" >> "$GITHUB_OUTPUT"
+          echo "asset_digest=$ASSET_DIGEST" >> "$GITHUB_OUTPUT"
+          echo "Resolved sing-box $TAG / $ASSET_NAME"
 
-          rm -rf singbox-extract singbox.tar.gz sing-box
-          mkdir -p singbox-extract
+      - name: Download and verify sing-box
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ASSET_ID: ${{ steps.singbox.outputs.asset_id }}
+          ASSET_NAME: ${{ steps.singbox.outputs.asset_name }}
+          ASSET_DIGEST: ${{ steps.singbox.outputs.asset_digest }}
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          mkdir -p singbox-download singbox-extract
 
-          curl --fail --silent --show-error --location \
-            --retry 5 --retry-delay 2 \
-            -o singbox.tar.gz "$URL"
+          downloaded=false
+          for attempt in 1 2 3; do
+            if gh api -H "Accept: application/octet-stream" \
+              "repos/SagerNet/sing-box/releases/assets/$ASSET_ID" > singbox-download/singbox.tar.gz \
+              && gzip -t singbox-download/singbox.tar.gz; then
+              downloaded=true
+              break
+            fi
+            echo "Asset API download attempt $attempt failed; retrying..."
+            rm -f singbox-download/singbox.tar.gz
+            sleep $((attempt * 3))
+          done
 
-          test -s singbox.tar.gz
-          gzip -t singbox.tar.gz
-          tar -tzf singbox.tar.gz >/dev/null
+          if [[ "$downloaded" != "true" ]]; then
+            echo "::error::Could not download sing-box asset through the authenticated GitHub release asset API."
+            exit 1
+          fi
 
-          tar -xzf singbox.tar.gz -C singbox-extract
+          if [[ "$ASSET_DIGEST" == sha256:* ]]; then
+            echo "${ASSET_DIGEST#sha256:}  singbox-download/singbox.tar.gz" | sha256sum --check
+          fi
 
-          BIN="$(find singbox-extract -type f -name 'sing-box' | head -n 1)"
+          tar -tzf singbox-download/singbox.tar.gz >/dev/null
+          tar -xzf singbox-download/singbox.tar.gz -C singbox-extract
+          BIN="$(find singbox-extract -type f -name sing-box -print -quit)"
           if [[ -z "$BIN" ]]; then
-            echo "::error::sing-box binary was not found after extraction."
+            echo "::error::sing-box executable was not found in the release archive."
             exit 1
           fi
-
-          cp "$BIN" ./sing-box
-          chmod +x ./sing-box
-
+          install -m 0755 "$BIN" ./sing-box
           ./sing-box version
 
-      - name: Run rename script
+      - name: Generate manual subscription
         run: |
           set -Eeuo pipefail
           python manual/rename.py --sing-box ./sing-box
 
       - name: Validate generated subscription
+        shell: bash
         run: |
           set -Eeuo pipefail
-
           test -s manual/sub.txt
-
           python - <<'PY'
           import base64
           from pathlib import Path
 
-          path = Path("manual/sub.txt")
-          encoded = path.read_bytes().strip()
-
+          raw = Path("manual/sub.txt").read_bytes().strip()
           try:
-              decoded = base64.b64decode(encoded, validate=True).decode("utf-8")
+              decoded = base64.b64decode(raw, validate=True).decode("utf-8")
           except Exception as exc:
-              raise SystemExit(f"manual/sub.txt is not valid base64: {exc}")
+              raise SystemExit(f"manual/sub.txt is not valid Base64 UTF-8: {exc}")
 
-          lines = [line.strip() for line in decoded.splitlines() if line.strip()]
           prefixes = ("vmess://", "vless://", "trojan://", "ss://", "hysteria2://", "hy2://", "tuic://")
-
-          if not lines:
-              raise SystemExit("manual/sub.txt decoded successfully but contains no nodes.")
-
+          lines = [line.strip() for line in decoded.splitlines() if line.strip()]
           valid = sum(line.startswith(prefixes) for line in lines)
-          if valid == 0:
-              raise SystemExit("manual/sub.txt contains no recognized subscription links.")
-
-          print(f"Validated manual/sub.txt: {len(lines)} lines, {valid} recognized nodes.")
+          if not lines or valid != len(lines):
+              raise SystemExit(f"Invalid subscription output: {valid}/{len(lines)} recognized links.")
+          print(f"Validated {len(lines)} subscription links.")
           PY
 
-      - name: Commit updated manual/sub.txt
+      - name: Publish without rebase conflicts
         shell: bash
         run: |
           set -Eeuo pipefail
+          OUTPUT="$RUNNER_TEMP/manual-sub.txt"
+          cp manual/sub.txt "$OUTPUT"
 
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          git add manual/sub.txt
-
-          if git diff --cached --quiet; then
-            echo "No changes in manual/sub.txt"
-            exit 0
-          fi
-
-          git commit -m "manual sub: rename update $(date -u +'%Y-%m-%d %H:%M:%S UTC')"
-
-          # اگر در فاصله اجرای Workflow، main تغییر کرده باشد، ابتدا آن را rebase می‌کنیم.
-          # Force push عمداً استفاده نمی‌شود.
           for attempt in 1 2 3; do
             git fetch origin main
-            git rebase origin/main || {
-              echo "::error::Rebase failed. Manual conflict resolution is required."
-              exit 1
-            }
+            git reset --hard origin/main
+            mkdir -p manual
+            cp "$OUTPUT" manual/sub.txt
+            git add manual/sub.txt
 
-            if git push origin HEAD:main; then
-              echo "Push succeeded on attempt $attempt."
+            if git diff --cached --quiet; then
+              echo "No changes in manual/sub.txt"
               exit 0
             fi
 
-            echo "Push failed on attempt $attempt; retrying..."
-            sleep 3
+            git commit -m "manual sub: update $(date -u +'%Y-%m-%d %H:%M:%S UTC')"
+            if git push origin HEAD:main; then
+              echo "Published manual/sub.txt successfully."
+              exit 0
+            fi
+
+            echo "Push attempt $attempt raced with another main update; retrying from latest main."
+            sleep $((attempt * 3))
           done
 
-          echo "::error::Could not push updated manual/sub.txt after 3 attempts."
+          echo "::error::Could not publish manual/sub.txt after 3 safe retries."
           exit 1
